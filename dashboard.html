@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environment Monitor</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* เพิ่ม CSS สำหรับการ์ดแสดงผล */
+        .cards-container { display: flex; gap: 20px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+        .card { background: #f8f9fa; padding: 20px; border-radius: 12px; width: 150px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .card h4 { margin: 0; color: #7f8c8d; font-size: 14px; }
+        .card .value { font-size: 28px; font-weight: bold; margin: 10px 0; color: #2c3e50; }
+        .card .unit { font-size: 12px; color: #95a5a6; }
+        
+        .temp-card .value { color: #e67e22; }
+        .hum-card .value { color: #3498db; }
+        .pres-card .value { color: #9b59b6; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="top-bar">
+            <div>
+                <h3>Weather Station</h3>
+                <span id="status-text" style="color: grey;">● Disconnected</span>
+            </div>
+            <button onclick="connectSerial()" style="background:#2ecc71;">🔌 เชื่อมต่อ (Connect)</button>
+        </div>
+
+        <div class="cards-container">
+            <div class="card temp-card">
+                <h4>Temperature</h4>
+                <div class="value" id="val-temp">--</div>
+                <div class="unit">°C</div>
+            </div>
+            <div class="card hum-card">
+                <h4>Humidity</h4>
+                <div class="value" id="val-hum">--</div>
+                <div class="unit">% RH</div>
+            </div>
+            <div class="card pres-card">
+                <h4>Pressure</h4>
+                <div class="value" id="val-pres">--</div>
+                <div class="unit">hPa</div>
+            </div>
+        </div>
+
+        <div class="chart-wrapper">
+            <canvas id="envChart"></canvas>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
